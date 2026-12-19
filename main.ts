@@ -14,8 +14,11 @@ import { join } from "node:path";
 const line =
   "Day three of the five-minute task: it has been promoted above me, and my performance review just says 'finish the five-minute task.'";
 
-if (line.includes("\n")) {
-  throw new Error("status update must be a single line");
+if (line.includes("\n") || line !== line.trim()) {
+  throw new Error("status update must be one trimmed line");
+}
+if (!line.endsWith(".'")) {
+  throw new Error("status update must end on the quoted task");
 }
 const chars = [...line].length;
 if (chars < 1 || chars > 160) {
